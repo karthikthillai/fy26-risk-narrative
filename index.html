@@ -30,14 +30,15 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* ── Hero ── */
     .hero {
       background: linear-gradient(135deg, #1e293b 0%, #0f172a 50%, #1e1b4b 100%);
-      padding: 48px 0 36px;
+      padding: 40px 0 28px;
       border-bottom: 1px solid var(--border);
       text-align: center;
     }
     .hero h1 {
-      font-size: 2rem;
+      font-size: 1.85rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       background: linear-gradient(135deg, #60a5fa, #a78bfa);
@@ -46,160 +47,260 @@
     }
     .hero .subtitle {
       color: var(--text-muted);
-      font-size: 1rem;
-      margin-top: 6px;
+      font-size: 0.95rem;
+      margin-top: 4px;
     }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    /* ── Goals Banner ── */
+    .goals-banner {
+      background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(139,92,246,0.08));
+      border: 1px solid rgba(59,130,246,0.25);
+      border-radius: var(--card-radius);
+      padding: 22px 28px;
+      margin: 28px 0 8px;
+    }
+    .goals-banner h2 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #93c5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+    .goals-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .goal-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+    .goal-item .g-label {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .goal-item .g-target {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #e2e8f0;
+    }
+    .goal-item .g-actual {
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .goal-item .g-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 20px;
+    }
+    .gs-green { background: rgba(34,197,94,0.15); color: #4ade80; }
+    .gs-yellow { background: rgba(234,179,8,0.15); color: #facc15; }
+    .gs-red { background: rgba(239,68,68,0.15); color: #f87171; }
+    .sdot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .sdot-green { background: var(--green); }
+    .sdot-yellow { background: var(--yellow); }
+    .sdot-red { background: var(--red); }
 
+    /* ── Scorecard ── */
+    .scorecard {
+      margin: 24px 0;
+    }
+    .scorecard h2 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #c4b5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+    .sc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px;
+    }
+    .sc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--card-radius);
+      padding: 16px 14px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s;
+    }
+    .sc-card:hover { transform: translateY(-2px); }
+    .sc-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+    .sc-card.blue::before { background: var(--accent); }
+    .sc-card.green::before { background: var(--green); }
+    .sc-card.purple::before { background: var(--accent2); }
+    .sc-card.orange::before { background: var(--orange); }
+    .sc-card .sc-label {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .sc-card .sc-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .sc-card .sc-delta {
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-top: 3px;
+    }
+    .d-green { color: var(--green); }
+    .d-blue { color: var(--accent); }
+    .d-purple { color: var(--accent2); }
+    .d-orange { color: var(--orange); }
+
+    /* ── Narrative ── */
     .narrative-box {
       background: linear-gradient(135deg, #1e293b, #1e1b4b);
       border: 1px solid var(--border);
       border-radius: var(--card-radius);
-      padding: 28px 32px;
-      margin: 32px 0;
-      font-size: 0.92rem;
+      padding: 24px 28px;
+      margin: 28px 0;
+      font-size: 0.88rem;
       line-height: 1.75;
       color: #cbd5e1;
       border-left: 4px solid var(--accent);
     }
     .narrative-box strong { color: #e2e8f0; }
+    .narrative-box p + p { margin-top: 12px; }
 
+    /* ── Section titles ── */
     .section-title {
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: var(--text);
-      margin: 40px 0 16px;
+      margin: 36px 0 14px;
       display: flex;
       align-items: center;
       gap: 10px;
     }
     .section-title .icon {
-      width: 28px; height: 28px;
+      width: 26px; height: 26px;
       border-radius: 8px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 14px;
+      font-size: 13px;
       flex-shrink: 0;
     }
 
-    /* KPI Grid */
-    .kpi-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-      gap: 14px;
-      margin: 20px 0 28px;
-    }
-    .kpi-card {
+    /* ── Content sections ── */
+    .content-section {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--card-radius);
-      padding: 18px 16px;
-      text-align: center;
-      transition: transform 0.15s;
+      padding: 22px 24px;
+      margin: 14px 0;
+      font-size: 0.84rem;
+      line-height: 1.7;
+      color: #cbd5e1;
     }
-    .kpi-card:hover { transform: translateY(-2px); }
-    .kpi-card .label {
-      font-size: 0.65rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      margin-bottom: 6px;
+    .content-section h3 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
     }
-    .kpi-card .value {
-      font-size: 1.6rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+    .content-section p + p { margin-top: 10px; }
+    .content-section ul {
+      margin: 8px 0 0 18px;
+      list-style: none;
     }
-    .kpi-card .delta {
-      font-size: 0.72rem;
-      margin-top: 4px;
-      font-weight: 600;
+    .content-section ul li {
+      padding: 3px 0;
+      position: relative;
+      padding-left: 16px;
     }
-    .delta-green { color: var(--green); }
-    .delta-yellow { color: var(--yellow); }
-    .delta-red { color: var(--red); }
-    .delta-blue { color: var(--accent); }
-    .delta-purple { color: var(--accent2); }
+    .content-section ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
 
-    /* Status table */
-    .status-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
-      margin: 16px 0 28px;
-    }
-    .status-item {
+    /* ── Inline metrics row ── */
+    .inline-metrics {
       display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--surface);
-      padding: 12px 16px;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 12px 0 6px;
+    }
+    .im {
+      background: rgba(59,130,246,0.08);
+      border: 1px solid rgba(59,130,246,0.2);
       border-radius: 8px;
-      border: 1px solid var(--border);
-      font-size: 0.82rem;
+      padding: 8px 14px;
+      text-align: center;
+      flex: 1;
+      min-width: 120px;
     }
-    .dot {
-      width: 10px; height: 10px;
-      border-radius: 50%;
-      flex-shrink: 0;
+    .im .im-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
     }
-    .dot-green { background: var(--green); box-shadow: 0 0 6px var(--green); }
-    .dot-yellow { background: var(--yellow); box-shadow: 0 0 6px var(--yellow); }
-    .dot-red { background: var(--red); box-shadow: 0 0 6px var(--red); }
-
-    /* Chart containers */
-    .chart-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      margin: 20px 0;
-    }
-    .chart-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--card-radius);
-      padding: 20px;
-    }
-    .chart-card.full { grid-column: 1 / -1; }
-    .chart-card h3 {
-      font-size: 0.82rem;
-      font-weight: 600;
+    .im .im-lbl {
+      font-size: 0.65rem;
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      margin-bottom: 12px;
     }
 
-    /* Project cards */
+    /* ── Project cards ── */
     .project-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin: 16px 0;
+      gap: 10px;
+      margin: 12px 0;
     }
     .project-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 16px 18px;
+      padding: 14px 16px;
     }
     .project-card .ptitle {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
     .project-card .pdesc {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
-      line-height: 1.55;
+      line-height: 1.5;
     }
     .project-card .pimpact {
       display: inline-block;
-      margin-top: 8px;
-      font-size: 0.72rem;
+      margin-top: 6px;
+      font-size: 0.68rem;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 2px 9px;
       border-radius: 20px;
     }
     .tag-revenue { background: rgba(59,130,246,0.15); color: #60a5fa; }
@@ -208,59 +309,86 @@
     .tag-platform { background: rgba(34,197,94,0.15); color: #4ade80; }
     .tag-ops { background: rgba(249,115,22,0.15); color: #fb923c; }
 
-    /* Details */
+    /* ── Details / Expandable ── */
     details {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      margin: 12px 0;
+      margin: 10px 0;
     }
     details summary {
       padding: 14px 18px;
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: var(--text);
       list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
     details summary::before {
-      content: '▸ ';
+      content: '▸';
       color: var(--accent);
+      font-size: 12px;
+      transition: transform 0.2s;
     }
-    details[open] summary::before { content: '▾ '; }
+    details[open] summary::before { content: '▾'; }
     details .detail-body {
-      padding: 0 18px 16px;
+      padding: 0 18px 18px;
       font-size: 0.82rem;
       color: var(--text-muted);
       line-height: 1.65;
     }
+    details .detail-body p + p { margin-top: 8px; }
 
-    .divider {
-      border: none;
-      height: 1px;
-      background: var(--border);
-      margin: 36px 0;
+    /* ── Chart containers inside details ── */
+    .chart-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 12px 0;
     }
+    .chart-card {
+      background: rgba(15,23,42,0.5);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .chart-card.full { grid-column: 1 / -1; }
+    .chart-card h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    .divider { border: none; height: 1px; background: var(--border); margin: 28px 0; }
 
     footer {
       text-align: center;
-      padding: 28px;
-      font-size: 0.72rem;
+      padding: 24px;
+      font-size: 0.7rem;
       color: var(--text-muted);
       border-top: 1px solid var(--border);
-      margin-top: 40px;
+      margin-top: 36px;
     }
 
     @media (max-width: 768px) {
       .chart-grid, .project-grid { grid-template-columns: 1fr; }
-      .kpi-row { grid-template-columns: repeat(2, 1fr); }
-      .hero h1 { font-size: 1.4rem; }
+      .goals-row, .sc-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero h1 { font-size: 1.3rem; }
+      .inline-metrics { flex-direction: column; }
     }
   </style>
 </head>
 <body>
 
-<!-- ═══════════════ HERO ═══════════════ -->
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- HERO                                               -->
+<!-- ═══════════════════════════════════════════════════ -->
 <div class="hero">
   <div class="container">
     <h1>FY'26 Services Risk — Performance Narrative</h1>
@@ -270,363 +398,446 @@
 
 <div class="container">
 
-<!-- ═══════════════ EXECUTIVE NARRATIVE ═══════════════ -->
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- 1. FY'26 KEY GOALS + STATUS (TOP OF PAGE)          -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="goals-banner">
+  <h2>FY'26 Key Goals &amp; Year-End Status</h2>
+  <div class="goals-row">
+    <div class="goal-item">
+      <div class="g-label">Payments Loss Rate</div>
+      <div class="g-target">&lt; 9.0 bps</div>
+      <div class="g-actual" style="color:#facc15">Actual: 9.3 bps</div>
+      <span class="g-status gs-yellow"><span class="sdot sdot-yellow"></span>Yellow</span>
+    </div>
+    <div class="goal-item">
+      <div class="g-label">Bill Pay Loss Rate</div>
+      <div class="g-target">&lt; 8.9 bps</div>
+      <div class="g-actual" style="color:#4ade80">Actual: 5.0 bps</div>
+      <span class="g-status gs-green"><span class="sdot sdot-green"></span>Green</span>
+    </div>
+    <div class="goal-item">
+      <div class="g-label">Payroll Loss Rate</div>
+      <div class="g-target">&lt; 1.7 bps</div>
+      <div class="g-actual" style="color:#4ade80">Actual: 1.6 bps</div>
+      <span class="g-status gs-green"><span class="sdot sdot-green"></span>Green</span>
+    </div>
+    <div class="goal-item">
+      <div class="g-label">Capital Fraud Rate</div>
+      <div class="g-target">&lt; 24 bps</div>
+      <div class="g-actual" style="color:#f87171">Above ($7M surge)</div>
+      <span class="g-status gs-red"><span class="sdot sdot-red"></span>Red</span>
+    </div>
+    <div class="goal-item">
+      <div class="g-label">Money Insult Rate</div>
+      <div class="g-target">2.4%</div>
+      <div class="g-actual" style="color:#facc15">Actual: 2.6%</div>
+      <span class="g-status gs-yellow"><span class="sdot sdot-yellow"></span>Yellow</span>
+    </div>
+    <div class="goal-item">
+      <div class="g-label">Risk Churn</div>
+      <div class="g-target">80K</div>
+      <div class="g-actual" style="color:#f87171">Actual: 110K</div>
+      <span class="g-status gs-red"><span class="sdot sdot-red"></span>Red</span>
+    </div>
+    <div class="goal-item">
+      <div class="g-label">Revenue Target</div>
+      <div class="g-target">$5M</div>
+      <div class="g-actual" style="color:#4ade80">Delivered: $10M</div>
+      <span class="g-status gs-green"><span class="sdot sdot-green"></span>2&times; Target</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- 2. REVENUE & ENABLEMENT SCORECARD                  -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="scorecard">
+  <h2>Revenue, AI &amp; Enablement Scorecard</h2>
+  <div class="sc-grid">
+    <div class="sc-card blue">
+      <div class="sc-label">Revenue Delivered</div>
+      <div class="sc-value" style="color:#3b82f6">$10M</div>
+      <div class="sc-delta d-blue">2&times; Annual Target</div>
+    </div>
+    <div class="sc-card green">
+      <div class="sc-label">AI Loss Savings</div>
+      <div class="sc-value" style="color:#22c55e">$8M</div>
+      <div class="sc-delta d-green">Annualized (QuickFund)</div>
+    </div>
+    <div class="sc-card purple">
+      <div class="sc-label">H2 Loss Reduction Pipeline</div>
+      <div class="sc-value" style="color:#a78bfa">$11M+</div>
+      <div class="sc-delta d-purple">From 5 New Initiatives</div>
+    </div>
+    <div class="sc-card green">
+      <div class="sc-label">Overall Insult Rate</div>
+      <div class="sc-value" style="color:#22c55e">2.1%</div>
+      <div class="sc-delta d-green">&#9660; 28% from 2.9%</div>
+    </div>
+    <div class="sc-card green">
+      <div class="sc-label">Mid-Market Insult</div>
+      <div class="sc-value" style="color:#22c55e">1.3%</div>
+      <div class="sc-delta d-green">&#9660; 61% from 3.3%</div>
+    </div>
+    <div class="sc-card green">
+      <div class="sc-label">Early Tenure Insult</div>
+      <div class="sc-value" style="color:#22c55e">13.5%</div>
+      <div class="sc-delta d-green">&#9660; 64% from 37.2%</div>
+    </div>
+    <div class="sc-card orange">
+      <div class="sc-label">ATO Losses (Monthly)</div>
+      <div class="sc-value" style="color:#22c55e">$0.9M</div>
+      <div class="sc-delta d-green">&#9660; 55% from $2.0M</div>
+    </div>
+    <div class="sc-card purple">
+      <div class="sc-label">Onb 2.0 Approval Lift</div>
+      <div class="sc-value" style="color:#a78bfa">+6%</div>
+      <div class="sc-delta d-purple">Absolute Lift in Rates</div>
+    </div>
+    <div class="sc-card purple">
+      <div class="sc-label">MM Limit Lift (AI BUW)</div>
+      <div class="sc-value" style="color:#a78bfa">300%</div>
+      <div class="sc-delta d-purple">+ 120% for SMB</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- 3. EXECUTIVE NARRATIVE                             -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section-title">
+  <span class="icon" style="background:rgba(59,130,246,0.15)">&#9670;</span>
+  Executive Summary
+</div>
+
 <div class="narrative-box">
-  In FY '26, the Risk team operated in one of the most dynamic environments in recent memory — simultaneously absorbing loss pressure from large-scale ATO attacks and a <strong>$7M Capital fraud surge</strong>, enabling aggressive business growth into the <strong>mid-market segment</strong>, resolving systemic risk experience friction (<strong>33 root causes driving 12K monthly churns</strong>), and managing through severe operational scalability constraints that destabilized collections and case SLAs. Priorities shifted quarter to quarter — from front-loading insult rate reduction and revenue enablement in H1, to pivoting toward loss mitigation and ops stabilization in H2 — requiring the team to continuously re-sequence work against a fixed resource base. Despite this constant reprioritization, the outcomes tell the story: <strong>$10M in direct revenue</strong>, <strong>$8M in AI-driven loss savings</strong>, insult rates reduced <strong>28–64%</strong> across all targeted segments, Green status on Bill Pay and Payroll losses, Onboarding 2.0 driving <strong>6%+ approval rate lift</strong> and <strong>300% higher Mid-Market limits</strong>, and ATO defenses cutting monthly attack losses by more than half. Four AI-driven capabilities shipped this year — AI QuickFund, AI ATO Defense, AI BUW Underwriting, and AI Case Prioritization — collectively serving as the force multiplier that enabled a lean team to absorb an outsized demand surface and still deliver at scale.
+  <p>In FY '26, the Risk team operated in one of the most dynamic environments in recent memory &mdash; simultaneously absorbing loss pressure from large-scale ATO attacks and a <strong>$7M Capital fraud surge</strong>, enabling aggressive business growth into the <strong>mid-market segment</strong>, resolving systemic risk experience friction (<strong>33 root causes driving 12K monthly churns</strong>), and managing through severe operational scalability constraints that destabilized collections and case SLAs.</p>
+  <p>Priorities shifted quarter to quarter &mdash; from front-loading insult rate reduction and revenue enablement in H1, to pivoting toward loss mitigation and ops stabilization in H2 &mdash; requiring the team to continuously re-sequence work against a fixed resource base. Despite this constant reprioritization, the outcomes tell the story: <strong>$10M in direct revenue</strong> (2&times; target), <strong>$8M in AI-driven loss savings</strong>, insult rates reduced <strong>28&ndash;64%</strong> across all targeted segments, and Green status on Bill Pay and Payroll losses.</p>
+  <p>Four AI-driven capabilities shipped this year &mdash; <strong>AI QuickFund</strong> (50% early-tenure fraud reduction), <strong>AI ATO Defense</strong> (70% attack prevention), <strong>AI BUW Underwriting</strong> (300% mid-market limit lift), and <strong>AI Case Prioritization</strong> (40% case automation) &mdash; collectively serving as the force multiplier that enabled a lean team to absorb an outsized demand surface and still deliver at scale. The environment demanded adaptability over predictability, and the team delivered measurable results across every dimension it was asked to operate in.</p>
 </div>
 
-<!-- ═══════════════ KPI SCORECARD ═══════════════ -->
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- 4. H1 NARRATIVE + PROJECTS                         -->
+<!-- ═══════════════════════════════════════════════════ -->
 <div class="section-title">
-  <span class="icon" style="background:rgba(59,130,246,0.15)">📊</span>
-  FY'26 KPI Scorecard
+  <span class="icon" style="background:rgba(59,130,246,0.15)">&#9679;</span>
+  H1 &mdash; Front-Loading Revenue &amp; Experience
 </div>
 
-<div class="kpi-row">
-  <div class="kpi-card">
-    <div class="label">Revenue Delivered</div>
-    <div class="value" style="color:#3b82f6">$10M</div>
-    <div class="delta delta-blue">2× Annual Target</div>
+<div class="content-section">
+  <h3>Strategy &amp; Context</h3>
+  <p>H1 was designed to deliberately front-load revenue-driving initiatives &mdash; higher approval rates, lower insult rates for mid-market and high-value customers, and strategic investments in risk experiences &mdash; before pivoting to loss mitigation in H2. This sequencing was an intentional trade-off: accept near-term pressure on loss rates while building the levers that compound.</p>
+  <p>The Funding Policy Optimization (AI QuickFund) alone delivered <strong>$8M in annualized loss savings</strong> while reducing friction for 7,500+ users, proving that insult rate work and loss prevention reinforce each other. The consulting engagement identified 33 root causes driving ~12K customer churns per month; seven workstreams were completed by year-end.</p>
+  <p>Parallel to this, the team navigated two major unplanned incidents &mdash; a large-scale ATO attack targeting the instant funding portfolio, and deteriorating collections from the operations team &mdash; while keeping the planned delivery on track.</p>
+  <div class="inline-metrics">
+    <div class="im"><div class="im-val">$8M</div><div class="im-lbl">AI QuickFund Savings</div></div>
+    <div class="im"><div class="im-val">$2M</div><div class="im-lbl">RTP Revenue</div></div>
+    <div class="im"><div class="im-val">70%</div><div class="im-lbl">ATO Prevention</div></div>
+    <div class="im"><div class="im-val">3.0% &rarr; 2.6%</div><div class="im-lbl">Insult Rate (Jan)</div></div>
   </div>
-  <div class="kpi-card">
-    <div class="label">AI Loss Savings</div>
-    <div class="value" style="color:#22c55e">$8M</div>
-    <div class="delta delta-green">Annualized</div>
-  </div>
-  <div class="kpi-card">
-    <div class="label">Projected Loss Reduction</div>
-    <div class="value" style="color:#a78bfa">$11M+</div>
-    <div class="delta delta-purple">From H2 Initiatives</div>
-  </div>
-  <div class="kpi-card">
-    <div class="label">Insult Rate (Overall)</div>
-    <div class="value" style="color:#22c55e">2.1%</div>
-    <div class="delta delta-green">▼ 28% from 2.9%</div>
-  </div>
-  <div class="kpi-card">
-    <div class="label">Mid-Market Insult</div>
-    <div class="value" style="color:#22c55e">1.3%</div>
-    <div class="delta delta-green">▼ 61% from 3.3%</div>
-  </div>
-  <div class="kpi-card">
-    <div class="label">Early Tenure Insult</div>
-    <div class="value" style="color:#22c55e">13.5%</div>
-    <div class="delta delta-green">▼ 64% from 37.2%</div>
-  </div>
-  <div class="kpi-card">
-    <div class="label">ATO Losses (Monthly)</div>
-    <div class="value" style="color:#22c55e">$0.9M</div>
-    <div class="delta delta-green">▼ 55% from $2.0M</div>
-  </div>
-</div>
-
-<!-- Status row -->
-<div class="status-grid">
-  <div class="status-item"><span class="dot dot-yellow"></span><strong>Payments Loss</strong>&nbsp;— 9.3 bps (target 9.0)</div>
-  <div class="status-item"><span class="dot dot-green"></span><strong>Bill Pay Loss</strong>&nbsp;— 5 bps (target 8.9)</div>
-  <div class="status-item"><span class="dot dot-green"></span><strong>Payroll Loss</strong>&nbsp;— 1.6 bps (target 1.7)</div>
-  <div class="status-item"><span class="dot dot-red"></span><strong>Capital Fraud</strong>&nbsp;— Above target ($7M surge)</div>
-  <div class="status-item"><span class="dot dot-yellow"></span><strong>Money Insult Rate</strong>&nbsp;— 2.6% (target 2.4%)</div>
-  <div class="status-item"><span class="dot dot-red"></span><strong>Risk Churn</strong>&nbsp;— 110K (target 80K)</div>
-</div>
-
-<hr class="divider">
-
-<!-- ═══════════════ CHARTS — ROW 1 ═══════════════ -->
-<div class="section-title">
-  <span class="icon" style="background:rgba(34,197,94,0.15)">📉</span>
-  Insult Rate — The Strongest Proof Point
-</div>
-
-<div class="chart-grid">
-  <div class="chart-card"><h3>Payment Insult Rate Trend</h3><div id="chart-insult-overall"></div></div>
-  <div class="chart-card"><h3>Mid-Market Insult Rate Trend</h3><div id="chart-insult-mm"></div></div>
-  <div class="chart-card"><h3>Early Tenure (<30 days) Insult Rate</h3><div id="chart-insult-et"></div></div>
-  <div class="chart-card"><h3>Insult Rate Reduction by Segment</h3><div id="chart-insult-bar"></div></div>
-</div>
-
-<hr class="divider">
-
-<!-- ═══════════════ CHARTS — ROW 2 ═══════════════ -->
-<div class="section-title">
-  <span class="icon" style="background:rgba(239,68,68,0.15)">🛡️</span>
-  Loss Rate Landscape & Financial Impact
-</div>
-
-<div class="chart-grid">
-  <div class="chart-card"><h3>FY26 Loss Rate Comparison (bps)</h3><div id="chart-loss-bar"></div></div>
-  <div class="chart-card"><h3>Financial Impact ($M)</h3><div id="chart-financial"></div></div>
-</div>
-
-<hr class="divider">
-
-<!-- ═══════════════ CHARTS — ROW 3 ═══════════════ -->
-<div class="section-title">
-  <span class="icon" style="background:rgba(139,92,246,0.15)">🤖</span>
-  AI-Driven Outcomes
-</div>
-
-<div class="chart-grid">
-  <div class="chart-card"><h3>AI Capabilities & Impact</h3><div id="chart-ai"></div></div>
-  <div class="chart-card"><h3>H1 Resource Allocation</h3><div id="chart-alloc"></div></div>
-</div>
-
-<hr class="divider">
-
-<!-- ═══════════════ COMPETING DEMANDS TIMELINE ═══════════════ -->
-<div class="section-title">
-  <span class="icon" style="background:rgba(249,115,22,0.15)">⚡</span>
-  Competing Demands — Shifted Every Quarter
-</div>
-
-<div class="chart-grid">
-  <div class="chart-card full"><h3>Quarterly Demand Intensity vs Incidents</h3><div id="chart-demands"></div></div>
-</div>
-
-<hr class="divider">
-
-<!-- ═══════════════ H1 HIGHLIGHTS ═══════════════ -->
-<div class="section-title">
-  <span class="icon" style="background:rgba(59,130,246,0.15)">🔵</span>
-  H1 Project Highlights
 </div>
 
 <div class="project-grid">
   <div class="project-card">
-    <div class="ptitle">AI QuickFund — Funding Policy Overhaul</div>
-    <div class="pdesc">Deployed a retrained AI fraud detection model. 50% drop in early-tenure fraud, friction reduced for 7,500+ users.</div>
+    <div class="ptitle">AI QuickFund &mdash; Funding Policy Overhaul</div>
+    <div class="pdesc">Retrained AI fraud detection model. 50% drop in early-tenure fraud, friction reduced for 7,500+ users.</div>
     <span class="pimpact tag-ai">$8M Loss Savings</span>
   </div>
   <div class="project-card">
     <div class="ptitle">Instant Payments (RTP) for Bill Pay</div>
-    <div class="pdesc">Launched risk policies enabling real-time payments during business hours. Improved satisfaction and speed.</div>
+    <div class="pdesc">Risk policies enabling real-time vendor payments during business hours.</div>
     <span class="pimpact tag-revenue">$2M Revenue</span>
   </div>
   <div class="project-card">
     <div class="ptitle">Real-Time ATO Mitigation</div>
-    <div class="pdesc">AI-driven detection at profile edits blocks 70% of account takeover attempts. Secured OTP bypass vulnerabilities.</div>
+    <div class="pdesc">AI-driven detection at profile edits blocks 70% of attempts. Secured OTP bypass.</div>
     <span class="pimpact tag-ai">70% ATO Prevention</span>
   </div>
   <div class="project-card">
     <div class="ptitle">Payments Limit Visibility</div>
-    <div class="pdesc">First-ever in-product limit visibility for >90% of Payments customers with self-serve limit requests.</div>
-    <span class="pimpact tag-platform">90% Customer Coverage</span>
+    <div class="pdesc">First-ever in-product limits for &gt;90% of customers with self-serve requests.</div>
+    <span class="pimpact tag-platform">90% Coverage</span>
   </div>
   <div class="project-card">
     <div class="ptitle">Onboarding 2.0 Foundation</div>
-    <div class="pdesc">New fraud model with 2× detection. Business Underwriting integration for Payments — first time ever.</div>
+    <div class="pdesc">New fraud model with 2&times; detection. First-ever Business Underwriting in Payments.</div>
     <span class="pimpact tag-platform">$2M FY'26 / $5M FY'27</span>
   </div>
   <div class="project-card">
     <div class="ptitle">BillPay Limit Optimization</div>
-    <div class="pdesc">Optimized onboarding limits for accountant-attached businesses. Decline rate improved ~40% (2.3% → 1.4%).</div>
-    <span class="pimpact tag-revenue">$1.5M Volume Enabled</span>
-  </div>
-</div>
-
-<!-- ═══════════════ H2 HIGHLIGHTS ═══════════════ -->
-<div class="section-title">
-  <span class="icon" style="background:rgba(139,92,246,0.15)">🟣</span>
-  H2 Project Highlights
-</div>
-
-<div class="project-grid">
-  <div class="project-card">
-    <div class="ptitle">Onboarding 2.0 — Full Scale</div>
-    <div class="pdesc">Scaled QBO UI to 100%. 6%+ lift in approval rates. AI BUW model: 300% MM limit lift, 120% SMB lift. Lower gross losses vs ONB 1.0.</div>
-    <span class="pimpact tag-ai">300% MM Limit Lift</span>
-  </div>
-  <div class="project-card">
-    <div class="ptitle">Capital Amazon Phase 2</div>
-    <div class="pdesc">Expanded Term Loan to ~2M non-QBO Amazon Sellers. 1% pilot launching April 2026. Projected $502M annual originations.</div>
-    <span class="pimpact tag-revenue">$502M Originations</span>
-  </div>
-  <div class="project-card">
-    <div class="ptitle">Dynamic Segment & Limit Policy V2</div>
-    <div class="pdesc">Re-architected legacy policy with new model. Better separation between good and high-risk merchants.</div>
-    <span class="pimpact tag-loss">$4–5M/yr Loss Reduction</span>
-  </div>
-  <div class="project-card">
-    <div class="ptitle">LLM Policy + Anomaly Detection</div>
-    <div class="pdesc">Shipped LLM-enhanced young-tenure controls and financial anomaly detection for QBCash early risk signals.</div>
-    <span class="pimpact tag-ai">$5.7M Loss Reduction</span>
-  </div>
-  <div class="project-card">
-    <div class="ptitle">Passkey & Contextual OTP</div>
-    <div class="pdesc">Transitioning to phishing-resistant auth. Projected to lower monthly ATO losses to &lt;$0.7M/month.</div>
-    <span class="pimpact tag-loss">ATO &lt; $0.7M/mo</span>
-  </div>
-  <div class="project-card">
-    <div class="ptitle">AI Ops Case Prioritization</div>
-    <div class="pdesc">ROI framework with AI agents automating low-risk decisions. Reduced 10K+ ops cases/month. Restored SLAs.</div>
-    <span class="pimpact tag-ops">10K+ Cases/mo Reduced</span>
+    <div class="pdesc">Optimized limits for accountant-attached businesses. Decline rate &darr;40% (2.3%&rarr;1.4%).</div>
+    <span class="pimpact tag-revenue">$1.5M Volume</span>
   </div>
 </div>
 
 <hr class="divider">
 
-<!-- ═══════════════ EXPAND: INCIDENTS ═══════════════ -->
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- 5. H2 NARRATIVE + PROJECTS                         -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section-title">
+  <span class="icon" style="background:rgba(139,92,246,0.15)">&#9679;</span>
+  H2 &mdash; Loss Mitigation, Platform Scale &amp; Ops Stabilization
+</div>
+
+<div class="content-section">
+  <h3>Strategy &amp; Context</h3>
+  <p>H2 shifted focus to loss mitigation, operational stabilization, and scaling the platforms built in H1. Onboarding 2.0 scaled to 100% of QBO UI (50%+ of application volume), driving a <strong>6%+ absolute approval rate lift</strong> and a <strong>4% overall Money approval rate increase</strong>. The AI-powered Business Underwriting model delivered a <strong>300% lift in mid-market limits</strong> and <strong>120% for SMB</strong>, with early signs of lower gross losses compared to the legacy onboarding flow.</p>
+  <p>On insult rates, the team reduced overall Payments insults by 29% and mid-market insults by 61%. Risk-related churn dropped 13% from H1 levels, driven by reduced insults, IDV experience resolution, and completion of seven experience workstreams. However, customer escalations increased in Q3 due to operational capacity constraints.</p>
+  <p>The team managed two additional large-scale incidents: a <strong>$7M Capital fraud surge</strong> (60% leakage in manual reviews) and an <strong>operational capacity crisis</strong> driven by higher-than-anticipated call volumes and unfunded compliance mandates. In response, the team spearheaded bulk case closures, implemented case suppression, and deployed <strong>AI agents to automate decisioning</strong> &mdash; reducing 10K+ ops cases per month and restoring SLA compliance.</p>
+  <div class="inline-metrics">
+    <div class="im"><div class="im-val">6%+</div><div class="im-lbl">Approval Rate Lift</div></div>
+    <div class="im"><div class="im-val">300%</div><div class="im-lbl">MM Limit Lift (AI BUW)</div></div>
+    <div class="im"><div class="im-val">$11M+</div><div class="im-lbl">Loss Reduction Pipeline</div></div>
+    <div class="im"><div class="im-val">10K+</div><div class="im-lbl">Cases/Mo Automated</div></div>
+  </div>
+</div>
+
+<div class="project-grid">
+  <div class="project-card">
+    <div class="ptitle">Onboarding 2.0 &mdash; Full Scale</div>
+    <div class="pdesc">100% QBO UI. AI BUW: 300% MM limit lift, 120% SMB lift. Lower gross losses vs ONB 1.0.</div>
+    <span class="pimpact tag-ai">300% MM Limit Lift</span>
+  </div>
+  <div class="project-card">
+    <div class="ptitle">Capital Amazon Phase 2</div>
+    <div class="pdesc">Term Loan to ~2M non-QBO Amazon Sellers. $502M projected annual originations.</div>
+    <span class="pimpact tag-revenue">$502M Originations</span>
+  </div>
+  <div class="project-card">
+    <div class="ptitle">Dynamic Segment &amp; Limit Policy V2</div>
+    <div class="pdesc">Re-architected legacy policy. Stronger good/bad separation, better limit experience.</div>
+    <span class="pimpact tag-loss">$4&ndash;5M/yr Savings</span>
+  </div>
+  <div class="project-card">
+    <div class="ptitle">LLM Policy + Anomaly Detection</div>
+    <div class="pdesc">LLM-enhanced young-tenure controls. QBCash financial anomaly early risk signals.</div>
+    <span class="pimpact tag-ai">$5.7M Loss Reduction</span>
+  </div>
+  <div class="project-card">
+    <div class="ptitle">Passkey &amp; Contextual OTP</div>
+    <div class="pdesc">Phishing-resistant auth. Monthly ATO losses projected &lt;$0.7M.</div>
+    <span class="pimpact tag-loss">ATO &lt; $0.7M/mo</span>
+  </div>
+  <div class="project-card">
+    <div class="ptitle">AI Ops Case Prioritization</div>
+    <div class="pdesc">ROI framework with AI agents. 10K+ cases/month automated. SLAs restored.</div>
+    <span class="pimpact tag-ops">10K+ Cases Reduced</span>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- 6. INCIDENTS & TRADE-OFFS (EXPANDABLE)             -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section-title">
+  <span class="icon" style="background:rgba(239,68,68,0.12)">&#9888;</span>
+  Incidents &amp; Prioritization Context
+</div>
+
 <details>
-  <summary>Major Incidents Navigated in FY'26</summary>
+  <summary>4 Major Incidents Navigated in FY'26</summary>
   <div class="detail-body">
-    <p><strong>1. Account Takeover (ATO) Surge (Q1–Q2):</strong> Large-scale attack targeting the instant funding portfolio. Team deployed AI detection at profile edits, blocking 70% of attempts and cutting monthly losses from $2.0M to $0.9M.</p>
-    <p style="margin-top:8px"><strong>2. $7M Capital Fraud Spike (Q3):</strong> Despite mitigation controls, 60% leakage in manual reviews resulted in $7M in fraud write-offs. Highlighted need for automated decisioning.</p>
-    <p style="margin-top:8px"><strong>3. Collections Degradation (Q2–Q3):</strong> Deteriorating collections efforts from operations created elevated booked losses. Team partnered with ops to implement new payment plan and collection process.</p>
-    <p style="margin-top:8px"><strong>4. Ops Capacity Crisis (Q3–Q4):</strong> Higher-than-anticipated call volumes + unfunded compliance mandates overwhelmed operational capacity. Team responded with bulk case closures, case suppression, and AI agent deployment.</p>
+    <p><strong>1. Account Takeover (ATO) Surge (Q1&ndash;Q2):</strong> Large-scale attack targeting instant funding. Team deployed AI detection at profile edits, blocking 70% of attempts and cutting monthly losses from $2.0M to $0.9M. Partnered with Trust &amp; Safety to remediate 300+ accountant-associated companies.</p>
+    <p><strong>2. Collections Degradation (Q2&ndash;Q3):</strong> Deteriorating collections efforts from operations elevated booked losses. Team partnered with ops to implement new payment plans and collection processes.</p>
+    <p><strong>3. $7M Capital Fraud Spike (Q3):</strong> Despite mitigation controls, 60% leakage in manual reviews resulted in $7M in write-offs. Accelerated investment in automated decisioning and AI case prioritization.</p>
+    <p><strong>4. Ops Capacity Crisis (Q3&ndash;Q4):</strong> Higher-than-anticipated call volumes + unfunded compliance mandates overwhelmed capacity. Team executed bulk case closures, case suppression, and AI agent deployment to restore SLAs.</p>
   </div>
 </details>
 
 <details>
-  <summary>Prioritization Decisions & Trade-offs</summary>
+  <summary>Prioritization Decisions &amp; Trade-offs</summary>
   <div class="detail-body">
-    <p>Two major prioritization decisions at the start of FY'26 shaped outcomes. First, incremental compliance work (IDV mandate) had to be absorbed with existing capacity — resulting in account closures and redundant documentation requirements that aggravated the experience problem. Second, the risk team took on direct customer calls to improve case experiences, but volumes exceeded expectations, straining the entire operations org and leading to longer answer times and higher losses from unchecked risk cases. These trade-offs explain the Yellow/Red status on churn and escalations while core loss and revenue KPIs stayed on track.</p>
+    <p>Two major prioritization decisions at the start of FY'26 shaped outcomes. <strong>First</strong>, incremental compliance work (IDV mandate) had to be absorbed with existing capacity &mdash; resulting in account closures and redundant documentation requirements that aggravated the experience problem. <strong>Second</strong>, the risk team took on direct customer calls to improve case experiences, but volumes exceeded expectations, straining the entire operations org and leading to longer answer times and higher losses from unchecked risk cases.</p>
+    <p>These trade-offs, combined with the relentless push for growth creating a "denominator issue" (losses realized before corresponding revenue materialized), explain the Yellow/Red status on churn and escalations while core loss and revenue KPIs stayed on track.</p>
+  </div>
+</details>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- 7. ALL CHARTS (IN EXPANDABLE DETAILS)              -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section-title">
+  <span class="icon" style="background:rgba(59,130,246,0.12)">&#9776;</span>
+  Supporting Charts &amp; Data
+</div>
+
+<details>
+  <summary>Insult Rate Trends &mdash; The Strongest Proof Point</summary>
+  <div class="detail-body">
+    <div class="chart-grid">
+      <div class="chart-card"><h3>Overall Payment Insult Rate</h3><div id="chart-insult-overall"></div></div>
+      <div class="chart-card"><h3>Mid-Market Insult Rate</h3><div id="chart-insult-mm"></div></div>
+      <div class="chart-card"><h3>Early Tenure (&lt;30 days) Insult Rate</h3><div id="chart-insult-et"></div></div>
+      <div class="chart-card"><h3>Reduction by Segment</h3><div id="chart-insult-bar"></div></div>
+    </div>
+  </div>
+</details>
+
+<details>
+  <summary>Loss Rate Landscape &amp; Financial Impact</summary>
+  <div class="detail-body">
+    <div class="chart-grid">
+      <div class="chart-card"><h3>FY26 Loss Rate Comparison (bps)</h3><div id="chart-loss-bar"></div></div>
+      <div class="chart-card"><h3>Financial Impact ($M)</h3><div id="chart-financial"></div></div>
+    </div>
+  </div>
+</details>
+
+<details>
+  <summary>AI-Driven Outcomes &amp; Resource Allocation</summary>
+  <div class="detail-body">
+    <div class="chart-grid">
+      <div class="chart-card"><h3>AI Capabilities &amp; Impact</h3><div id="chart-ai"></div></div>
+      <div class="chart-card"><h3>H1 Resource Allocation</h3><div id="chart-alloc"></div></div>
+    </div>
+  </div>
+</details>
+
+<details>
+  <summary>Competing Demands &mdash; Quarterly Shift</summary>
+  <div class="detail-body">
+    <div class="chart-grid">
+      <div class="chart-card full"><h3>Quarterly Demand Intensity vs Incidents</h3><div id="chart-demands"></div></div>
+    </div>
   </div>
 </details>
 
 <footer>
-  FY'26 Services Risk — Performance Narrative &bull; Data as of Q3 FY'26 (April 2026) &bull; Generated for leadership review
+  FY'26 Services Risk &mdash; Performance Narrative &bull; Data as of Q3 FY'26 (April 2026) &bull; Generated for leadership review
 </footer>
 
-</div><!-- /container -->
+</div>
 
-<!-- ═══════════════ CHARTS JS ═══════════════ -->
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- CHARTS JS (lazy-render on expand)                  -->
+<!-- ═══════════════════════════════════════════════════ -->
 <script>
-const plotlyConfig = { displayModeBar: false, responsive: true };
-const darkLayout = {
-  paper_bgcolor: 'rgba(0,0,0,0)',
-  plot_bgcolor: 'rgba(0,0,0,0)',
-  font: { color: '#94a3b8', size: 11 },
-  margin: { t: 10, b: 40, l: 50, r: 20 },
-  xaxis: { gridcolor: '#334155', tickfont: { size: 9 } },
-  yaxis: { gridcolor: '#334155' }
+const C = { displayModeBar: false, responsive: true };
+const L = {
+  paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)',
+  font:{color:'#94a3b8',size:11}, margin:{t:10,b:40,l:50,r:20},
+  xaxis:{gridcolor:'#334155',tickfont:{size:9}}, yaxis:{gridcolor:'#334155'}
 };
+const M = ['Feb 25','Mar 25','Apr 25','May 25','Jun 25','Jul 25','Aug 25','Sep 25','Oct 25','Nov 25','Dec 25','Jan 26','Feb 26','Mar 26','Apr 26'];
+const rendered = {};
 
-// ── Insult Rate Overall ──
-const months = ['Feb 25','Mar 25','Apr 25','May 25','Jun 25','Jul 25','Aug 25','Sep 25','Oct 25','Nov 25','Dec 25','Jan 26','Feb 26','Mar 26','Apr 26'];
-Plotly.newPlot('chart-insult-overall', [{
-  x: months, y: [2.9,3.2,3.2,3.1,3.0,3.1,2.9,2.8,3.1,2.5,2.5,2.6,2.7,2.99,2.1],
-  type: 'scatter', mode: 'lines+markers',
-  line: { color: '#3b82f6', width: 3, shape: 'spline' },
-  marker: { size: 5 },
-  fill: 'tozeroy', fillcolor: 'rgba(59,130,246,0.08)'
-}], { ...darkLayout, height: 240, yaxis: { ...darkLayout.yaxis, title: '% Rate', range: [0, 4] },
-  shapes: [{ type:'line', x0:'Aug 25', x1:'Aug 25', y0:0, y1:4, line:{color:'#475569',width:1,dash:'dash'} }],
-  annotations: [{ x:'Aug 25', y:3.8, text:'FY26 Start', showarrow:false, font:{size:9,color:'#64748b'} }]
-}, plotlyConfig);
+function renderCharts(id) {
+  if (rendered[id]) return;
+  rendered[id] = true;
 
-// ── Mid-Market ──
-Plotly.newPlot('chart-insult-mm', [{
-  x: months, y: [3.1,3.3,3.1,3.3,2.7,2.3,1.6,1.5,1.5,1.4,1.5,1.7,2.0,1.8,1.3],
-  type: 'scatter', mode: 'lines+markers',
-  line: { color: '#22c55e', width: 3, shape: 'spline' },
-  marker: { size: 5 },
-  fill: 'tozeroy', fillcolor: 'rgba(34,197,94,0.08)'
-}], { ...darkLayout, height: 240, yaxis: { ...darkLayout.yaxis, title: '% Rate', range: [0, 4] },
-  shapes: [{ type:'line', x0:'Aug 25', x1:'Aug 25', y0:0, y1:4, line:{color:'#475569',width:1,dash:'dash'} }],
-  annotations: [{ x:'Apr 26', y:1.3, text:'1.3%', showarrow:true, ax:20, ay:-25, font:{size:11,color:'#22c55e'} }]
-}, plotlyConfig);
+  if (id === 'insult') {
+    Plotly.newPlot('chart-insult-overall',[{
+      x:M, y:[2.9,3.2,3.2,3.1,3.0,3.1,2.9,2.8,3.1,2.5,2.5,2.6,2.7,2.99,2.1],
+      type:'scatter',mode:'lines+markers',line:{color:'#3b82f6',width:3,shape:'spline'},marker:{size:5},
+      fill:'tozeroy',fillcolor:'rgba(59,130,246,0.08)'
+    }],{...L,height:240,yaxis:{...L.yaxis,title:'% Rate',range:[0,4]},
+      shapes:[{type:'line',x0:'Aug 25',x1:'Aug 25',y0:0,y1:4,line:{color:'#475569',width:1,dash:'dash'}}],
+      annotations:[{x:'Aug 25',y:3.8,text:'FY26 Start',showarrow:false,font:{size:9,color:'#64748b'}},{x:'Apr 26',y:2.1,text:'2.1%',showarrow:true,ax:20,ay:-25,font:{size:11,color:'#3b82f6'}}]
+    },C);
+    Plotly.newPlot('chart-insult-mm',[{
+      x:M, y:[3.1,3.3,3.1,3.3,2.7,2.3,1.6,1.5,1.5,1.4,1.5,1.7,2.0,1.8,1.3],
+      type:'scatter',mode:'lines+markers',line:{color:'#22c55e',width:3,shape:'spline'},marker:{size:5},
+      fill:'tozeroy',fillcolor:'rgba(34,197,94,0.08)'
+    }],{...L,height:240,yaxis:{...L.yaxis,title:'% Rate',range:[0,4]},
+      shapes:[{type:'line',x0:'Aug 25',x1:'Aug 25',y0:0,y1:4,line:{color:'#475569',width:1,dash:'dash'}}],
+      annotations:[{x:'Apr 26',y:1.3,text:'1.3% (▼61%)',showarrow:true,ax:20,ay:-25,font:{size:11,color:'#22c55e'}}]
+    },C);
+    Plotly.newPlot('chart-insult-et',[{
+      x:M, y:[32.1,32.6,33.1,33.2,33.8,34.8,33.2,35.7,37.2,26.2,20.0,18.9,21.5,25.7,13.5],
+      type:'scatter',mode:'lines+markers',line:{color:'#f97316',width:3,shape:'spline'},marker:{size:5},
+      fill:'tozeroy',fillcolor:'rgba(249,115,22,0.08)'
+    }],{...L,height:240,yaxis:{...L.yaxis,title:'% Rate'},
+      annotations:[{x:'Apr 26',y:13.5,text:'13.5% (▼64%)',showarrow:true,ax:0,ay:-30,font:{size:11,color:'#f97316'}}]
+    },C);
+    Plotly.newPlot('chart-insult-bar',[{
+      y:['HVC','Overall','Mid-Market','Early Tenure'], x:[28,28,61,64],
+      type:'bar',orientation:'h',
+      marker:{color:['#64748b','#3b82f6','#22c55e','#f97316']},
+      text:['28%','28%','61%','64%'],textposition:'outside',
+      textfont:{color:'#e2e8f0',size:13}
+    }],{...L,height:240,margin:{...L.margin,l:100},
+      xaxis:{...L.xaxis,title:'% Reduction',range:[0,80]},yaxis:{...L.yaxis,automargin:true}
+    },C);
+  }
 
-// ── Early Tenure ──
-Plotly.newPlot('chart-insult-et', [{
-  x: months, y: [32.1,32.6,33.1,33.2,33.8,34.8,33.2,35.7,37.2,26.2,20.0,18.9,21.5,25.7,13.5],
-  type: 'scatter', mode: 'lines+markers',
-  line: { color: '#f97316', width: 3, shape: 'spline' },
-  marker: { size: 5 },
-  fill: 'tozeroy', fillcolor: 'rgba(249,115,22,0.08)'
-}], { ...darkLayout, height: 240, yaxis: { ...darkLayout.yaxis, title: '% Rate' },
-  annotations: [{ x:'Apr 26', y:13.5, text:'13.5% (▼64%)', showarrow:true, ax:0, ay:-30, font:{size:11,color:'#f97316'} }]
-}, plotlyConfig);
+  if (id === 'loss') {
+    Plotly.newPlot('chart-loss-bar',[{
+      x:['ECL Rate<br>(YTD)','Booked Loss<br>(YTD)','Expense Rate<br>(YTD)','Annual Plan','Forecast'],
+      y:[9.1,9.9,10.1,8.9,10.2], type:'bar',
+      marker:{color:['#3b82f6','#f97316','#ef4444','#22c55e','#64748b']},
+      text:['9.1','9.9','10.1','8.9','10.2'],textposition:'outside',textfont:{color:'#e2e8f0',size:13}
+    },{
+      x:['ECL Rate<br>(YTD)','Booked Loss<br>(YTD)','Expense Rate<br>(YTD)','Annual Plan','Forecast'],
+      y:[8.9,8.9,8.9,8.9,8.9], type:'scatter',mode:'lines',
+      line:{color:'#22c55e',width:2,dash:'dash'},name:'Plan Target',showlegend:true
+    }],{...L,height:280,yaxis:{...L.yaxis,title:'bps',range:[0,13]},
+      showlegend:true,legend:{x:0,y:1.15,font:{size:10}}
+    },C);
+    Plotly.newPlot('chart-financial',[{
+      y:['QBCash Tier<br>Optimization','Anomaly<br>Detection','BillPay Limit<br>Optimization','LLM Policy','Dynamic Segment<br>Policy V2','AI QuickFund<br>Loss Savings','Revenue<br>Delivered'],
+      x:[1.3,1.7,1.5,4.0,4.5,8.0,10.0], type:'bar',orientation:'h',
+      marker:{color:['#64748b','#64748b','#64748b','#8b5cf6','#8b5cf6','#22c55e','#3b82f6']},
+      text:['$1.3M','$1.7M','$1.5M','$4M','$4.5M','$8M','$10M'],textposition:'outside',
+      textfont:{color:'#e2e8f0',size:11}
+    }],{...L,height:280,margin:{...L.margin,l:110,r:50},
+      xaxis:{...L.xaxis,title:'$ Millions'},yaxis:{...L.yaxis,automargin:true}
+    },C);
+  }
 
-// ── Insult Reduction Bar ──
-Plotly.newPlot('chart-insult-bar', [{
-  y: ['HVC','Overall','Mid-Market','Early Tenure'],
-  x: [28, 28, 61, 64],
-  type: 'bar', orientation: 'h',
-  marker: { color: ['#64748b','#3b82f6','#22c55e','#f97316'], cornerradius: 4 },
-  text: ['28%','28%','61%','64%'],
-  textposition: 'outside',
-  textfont: { color: '#e2e8f0', size: 13, family: 'system-ui' }
-}], { ...darkLayout, height: 240, margin: { ...darkLayout.margin, l: 100 },
-  xaxis: { ...darkLayout.xaxis, title: '% Reduction', range: [0, 80] },
-  yaxis: { ...darkLayout.yaxis, automargin: true }
-}, plotlyConfig);
+  if (id === 'ai') {
+    Plotly.newPlot('chart-ai',[{
+      x:['AI QuickFund<br>Fraud Detection','AI ATO Defense<br>Profile Edits','AI BUW Model<br>Onb 2.0','AI Case<br>Prioritization'],
+      y:[50,70,300,40], type:'bar',
+      marker:{color:['#8b5cf6','#3b82f6','#22c55e','#f97316']},
+      text:['50% fraud<br>reduction','70% ATO<br>prevention','300% MM<br>limit lift','40% case<br>automation'],
+      textposition:'outside',textfont:{color:'#cbd5e1',size:10}
+    }],{...L,height:300,yaxis:{...L.yaxis,title:'% Impact',range:[0,380]}},C);
+    Plotly.newPlot('chart-alloc',[{
+      labels:['New Initiatives &<br>Modernization','Experience &<br>Friction','ATO & Loss<br>Mitigation','Incident<br>Response'],
+      values:[40,40,15,10], type:'pie',hole:0.5,
+      marker:{colors:['#3b82f6','#22c55e','#f97316','#ef4444']},
+      textinfo:'label+percent',textfont:{size:10,color:'#e2e8f0'}
+    }],{...L,height:300,margin:{t:10,b:10,l:10,r:10},showlegend:false,
+      annotations:[{text:'H1<br>Effort',x:0.5,y:0.5,showarrow:false,font:{size:14,color:'#e2e8f0'}}]
+    },C);
+  }
 
-// ── Loss Rate Bar ──
-Plotly.newPlot('chart-loss-bar', [{
-  x: ['ECL Rate<br>(YTD)','Booked Loss<br>(YTD)','Expense Rate<br>(YTD)','Annual Plan','Forecast'],
-  y: [9.1, 9.9, 10.1, 8.9, 10.2],
-  type: 'bar',
-  marker: { color: ['#3b82f6','#f97316','#ef4444','#22c55e','#64748b'], cornerradius: 4 },
-  text: ['9.1','9.9','10.1','8.9','10.2'],
-  textposition: 'outside',
-  textfont: { color: '#e2e8f0', size: 13 }
-}, {
-  x: ['ECL Rate<br>(YTD)','Booked Loss<br>(YTD)','Expense Rate<br>(YTD)','Annual Plan','Forecast'],
-  y: [8.9,8.9,8.9,8.9,8.9],
-  type: 'scatter', mode: 'lines',
-  line: { color: '#22c55e', width: 2, dash: 'dash' },
-  name: 'Plan Target',
-  showlegend: true
-}], { ...darkLayout, height: 280, yaxis: { ...darkLayout.yaxis, title: 'bps', range: [0, 13] },
-  showlegend: true, legend: { x: 0, y: 1.15, font: { size: 10 } }
-}, plotlyConfig);
+  if (id === 'demands') {
+    const Q = ['Q1<br>Aug–Oct 25','Q2<br>Nov 25–Jan 26','Q3<br>Feb–Apr 26','Q4<br>May–Jul 26'];
+    Plotly.newPlot('chart-demands',[
+      {name:'Growth & Revenue',x:Q,y:[3.5,3.5,3.0,2.5],type:'bar',marker:{color:'#3b82f6'}},
+      {name:'Experience & Friction',x:Q,y:[3.0,3.0,4.0,2.5],type:'bar',marker:{color:'#22c55e'}},
+      {name:'Loss & Incidents',x:Q,y:[2.0,4.5,3.5,3.0],type:'bar',marker:{color:'#ef4444'}},
+      {name:'Ops & Compliance',x:Q,y:[1.5,2.5,3.5,3.0],type:'bar',marker:{color:'#f97316'}}
+    ],{...L,height:300,barmode:'stack',
+      showlegend:true,legend:{orientation:'h',y:1.15,x:0.5,xanchor:'center',font:{size:10}},
+      yaxis:{...L.yaxis,title:'Demand Intensity'},
+      annotations:[
+        {x:Q[0],y:11,text:'ATO Attack',showarrow:true,ay:-25,font:{size:9,color:'#f87171'}},
+        {x:Q[1],y:14.5,text:'Collections<br>Breakdown',showarrow:true,ay:-30,font:{size:9,color:'#f87171'}},
+        {x:Q[2],y:15,text:'$7M Capital<br>Fraud',showarrow:true,ay:-30,font:{size:9,color:'#f87171'}},
+        {x:Q[3],y:12,text:'Ops Capacity<br>Crisis',showarrow:true,ay:-30,font:{size:9,color:'#fb923c'}}
+      ]
+    },C);
+  }
+}
 
-// ── Financial Impact ──
-Plotly.newPlot('chart-financial', [{
-  y: ['QBCash Tier<br>Optimization','Anomaly<br>Detection','BillPay Limit<br>Optimization','LLM Policy','Dynamic Segment<br>Policy V2','AI QuickFund<br>Loss Savings','Revenue<br>Delivered'],
-  x: [1.3, 1.7, 1.5, 4.0, 4.5, 8.0, 10.0],
-  type: 'bar', orientation: 'h',
-  marker: { color: ['#64748b','#64748b','#64748b','#8b5cf6','#8b5cf6','#22c55e','#3b82f6'], cornerradius: 4 },
-  text: ['$1.3M','$1.7M','$1.5M','$4M','$4.5M','$8M','$10M'],
-  textposition: 'outside',
-  textfont: { color: '#e2e8f0', size: 11 }
-}], { ...darkLayout, height: 280, margin: { ...darkLayout.margin, l: 110, r: 50 },
-  xaxis: { ...darkLayout.xaxis, title: '$ Millions' },
-  yaxis: { ...darkLayout.yaxis, automargin: true }
-}, plotlyConfig);
-
-// ── AI Outcomes ──
-Plotly.newPlot('chart-ai', [{
-  x: ['AI QuickFund<br>Fraud Detection','AI ATO Defense<br>Profile Edits','AI BUW Model<br>Onb 2.0','AI Case<br>Prioritization'],
-  y: [50, 70, 300, 40],
-  type: 'bar',
-  marker: { color: ['#8b5cf6','#3b82f6','#22c55e','#f97316'], cornerradius: 4 },
-  text: ['50% fraud<br>reduction','70% ATO<br>prevention','300% MM<br>limit lift','40% case<br>automation'],
-  textposition: 'outside',
-  textfont: { color: '#cbd5e1', size: 10 }
-}], { ...darkLayout, height: 300, yaxis: { ...darkLayout.yaxis, title: '% Impact', range: [0, 380] }
-}, plotlyConfig);
-
-// ── Resource Allocation ──
-Plotly.newPlot('chart-alloc', [{
-  labels: ['New Initiatives &<br>Modernization','Experience &<br>Friction','ATO & Loss<br>Mitigation','Incident<br>Response'],
-  values: [40, 40, 15, 10],
-  type: 'pie', hole: 0.5,
-  marker: { colors: ['#3b82f6','#22c55e','#f97316','#ef4444'] },
-  textinfo: 'label+percent',
-  textfont: { size: 10, color: '#e2e8f0' },
-  insidetextorientation: 'horizontal'
-}], { ...darkLayout, height: 300, margin: { t: 10, b: 10, l: 10, r: 10 },
-  showlegend: false,
-  annotations: [{ text: 'H1<br>Effort', x: 0.5, y: 0.5, showarrow: false, font: { size: 14, color: '#e2e8f0' } }]
-}, plotlyConfig);
-
-// ── Competing Demands Stacked ──
-const quarters = ['Q1<br>Aug–Oct 25','Q2<br>Nov 25–Jan 26','Q3<br>Feb–Apr 26','Q4<br>May–Jul 26'];
-Plotly.newPlot('chart-demands', [
-  { name: 'Growth & Revenue', x: quarters, y: [3.5,3.5,3.0,2.5], type: 'bar', marker: { color: '#3b82f6' } },
-  { name: 'Experience & Friction', x: quarters, y: [3.0,3.0,4.0,2.5], type: 'bar', marker: { color: '#22c55e' } },
-  { name: 'Loss & Incidents', x: quarters, y: [2.0,4.5,3.5,3.0], type: 'bar', marker: { color: '#ef4444' } },
-  { name: 'Ops & Compliance', x: quarters, y: [1.5,2.5,3.5,3.0], type: 'bar', marker: { color: '#f97316' } }
-], { ...darkLayout, height: 300, barmode: 'stack',
-  showlegend: true, legend: { orientation: 'h', y: 1.15, x: 0.5, xanchor: 'center', font: { size: 10 } },
-  yaxis: { ...darkLayout.yaxis, title: 'Demand Intensity' },
-  annotations: [
-    { x: 'Q1<br>Aug–Oct 25', y: 11, text: '🔴 ATO Attack', showarrow: true, ay: -25, font: { size: 9, color: '#f87171' } },
-    { x: 'Q2<br>Nov 25–Jan 26', y: 14.5, text: '🔴 Collections<br>Breakdown', showarrow: true, ay: -30, font: { size: 9, color: '#f87171' } },
-    { x: 'Q3<br>Feb–Apr 26', y: 15, text: '🔴 $7M Capital<br>Fraud', showarrow: true, ay: -30, font: { size: 9, color: '#f87171' } },
-    { x: 'Q4<br>May–Jul 26', y: 12, text: '🟠 Ops Capacity<br>Crisis', showarrow: true, ay: -30, font: { size: 9, color: '#fb923c' } }
-  ]
-}, plotlyConfig);
+document.querySelectorAll('details').forEach(d => {
+  d.addEventListener('toggle', () => {
+    if (!d.open) return;
+    const s = d.querySelector('summary').textContent;
+    if (s.includes('Insult')) renderCharts('insult');
+    else if (s.includes('Loss')) renderCharts('loss');
+    else if (s.includes('AI-Driven')) renderCharts('ai');
+    else if (s.includes('Competing')) renderCharts('demands');
+  });
+});
 </script>
 
 </body>
