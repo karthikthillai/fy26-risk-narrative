@@ -7,23 +7,23 @@
   <script src="https://cdn.plot.ly/plotly-2.35.0.min.js"></script>
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface2: #334155;
-      --accent: #3b82f6;
-      --accent2: #8b5cf6;
-      --green: #22c55e;
-      --yellow: #eab308;
-      --red: #ef4444;
-      --orange: #f97316;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --border: #475569;
-      --card-radius: 12px;
+      --bg: #f4f5f8;
+      --surface: #ffffff;
+      --surface2: #eef0f4;
+      --accent: #0077c5;
+      --accent2: #6b21a8;
+      --green: #0d8a16;
+      --yellow: #b45309;
+      --red: #c41e1e;
+      --orange: #d97706;
+      --text: #1a1a2e;
+      --text-muted: #5c6370;
+      --border: #d9dce3;
+      --card-radius: 10px;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      font-family: 'AvenirNext', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
@@ -32,84 +32,84 @@
 
     /* ── Hero ── */
     .hero {
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 50%, #1e1b4b 100%);
-      padding: 40px 0 28px;
-      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, #0077c5 0%, #005a94 60%, #003d66 100%);
+      padding: 36px 0 26px;
+      border-bottom: 3px solid #005a94;
       text-align: center;
     }
     .hero h1 {
-      font-size: 1.85rem;
+      font-size: 1.8rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #60a5fa, #a78bfa);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #ffffff;
     }
     .hero .subtitle {
-      color: var(--text-muted);
-      font-size: 0.95rem;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.92rem;
       margin-top: 4px;
     }
     .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
     /* ── Goals Banner ── */
     .goals-banner {
-      background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(139,92,246,0.08));
-      border: 1px solid rgba(59,130,246,0.25);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
       border-radius: var(--card-radius);
       padding: 22px 28px;
       margin: 28px 0 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
     }
     .goals-banner h2 {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      color: #93c5fd;
+      color: var(--accent);
       text-transform: uppercase;
       letter-spacing: 0.08em;
       margin-bottom: 14px;
     }
     .goals-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
     }
     .goal-item {
-      background: var(--surface);
+      background: var(--surface2);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
+      border-radius: 8px;
+      padding: 12px;
       text-align: center;
     }
     .goal-item .g-label {
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--text-muted);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     .goal-item .g-target {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 800;
-      color: #e2e8f0;
+      color: var(--text);
     }
     .goal-item .g-actual {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      margin-top: 4px;
+      margin-top: 3px;
     }
     .goal-item .g-status {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      margin-top: 6px;
-      font-size: 0.68rem;
+      margin-top: 5px;
+      font-size: 0.65rem;
       font-weight: 700;
       padding: 2px 10px;
       border-radius: 20px;
     }
-    .gs-green { background: rgba(34,197,94,0.15); color: #4ade80; }
-    .gs-yellow { background: rgba(234,179,8,0.15); color: #facc15; }
-    .gs-red { background: rgba(239,68,68,0.15); color: #f87171; }
+    .gs-green { background: #e6f4ea; color: #0d8a16; }
+    .gs-yellow { background: #fef3c7; color: #92400e; }
+    .gs-red { background: #fce8e8; color: #c41e1e; }
     .sdot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
     .sdot-green { background: var(--green); }
     .sdot-yellow { background: var(--yellow); }
@@ -120,9 +120,9 @@
       margin: 24px 0;
     }
     .scorecard h2 {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      color: #c4b5fd;
+      color: var(--accent);
       text-transform: uppercase;
       letter-spacing: 0.08em;
       margin-bottom: 14px;
@@ -133,16 +133,17 @@
       gap: 12px;
     }
     .sc-card {
-      background: var(--surface);
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: var(--card-radius);
       padding: 16px 14px;
       text-align: center;
       position: relative;
       overflow: hidden;
-      transition: transform 0.15s;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
-    .sc-card:hover { transform: translateY(-2px); }
+    .sc-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
     .sc-card::before {
       content: '';
       position: absolute;
@@ -154,7 +155,7 @@
     .sc-card.purple::before { background: var(--accent2); }
     .sc-card.orange::before { background: var(--orange); }
     .sc-card .sc-label {
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       color: var(--text-muted);
@@ -177,17 +178,18 @@
 
     /* ── Narrative ── */
     .narrative-box {
-      background: linear-gradient(135deg, #1e293b, #1e1b4b);
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: var(--card-radius);
       padding: 24px 28px;
-      margin: 28px 0;
-      font-size: 0.88rem;
+      margin: 24px 0;
+      font-size: 0.87rem;
       line-height: 1.75;
-      color: #cbd5e1;
+      color: #3a3f47;
       border-left: 4px solid var(--accent);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
     }
-    .narrative-box strong { color: #e2e8f0; }
+    .narrative-box strong { color: var(--text); }
     .narrative-box p + p { margin-top: 12px; }
 
     /* ── Section titles ── */
@@ -210,14 +212,15 @@
 
     /* ── Content sections ── */
     .content-section {
-      background: var(--surface);
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: var(--card-radius);
       padding: 22px 24px;
       margin: 14px 0;
       font-size: 0.84rem;
       line-height: 1.7;
-      color: #cbd5e1;
+      color: #3a3f47;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
     .content-section h3 {
       font-size: 0.88rem;
@@ -246,13 +249,13 @@
     /* ── Inline metrics row ── */
     .inline-metrics {
       display: flex;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
       margin: 12px 0 6px;
     }
     .im {
-      background: rgba(59,130,246,0.08);
-      border: 1px solid rgba(59,130,246,0.2);
+      background: #eef5fb;
+      border: 1px solid #c8dff2;
       border-radius: 8px;
       padding: 8px 14px;
       text-align: center;
@@ -279,10 +282,11 @@
       margin: 12px 0;
     }
     .project-card {
-      background: var(--surface);
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 14px 16px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
     }
     .project-card .ptitle {
       font-size: 0.82rem;
@@ -303,18 +307,19 @@
       padding: 2px 9px;
       border-radius: 20px;
     }
-    .tag-revenue { background: rgba(59,130,246,0.15); color: #60a5fa; }
-    .tag-loss { background: rgba(239,68,68,0.15); color: #f87171; }
-    .tag-ai { background: rgba(139,92,246,0.15); color: #a78bfa; }
-    .tag-platform { background: rgba(34,197,94,0.15); color: #4ade80; }
-    .tag-ops { background: rgba(249,115,22,0.15); color: #fb923c; }
+    .tag-revenue { background: #eef5fb; color: #0077c5; }
+    .tag-loss { background: #fce8e8; color: #c41e1e; }
+    .tag-ai { background: #f3e8ff; color: #7c3aed; }
+    .tag-platform { background: #e6f4ea; color: #0d8a16; }
+    .tag-ops { background: #fef3c7; color: #92400e; }
 
     /* ── Details / Expandable ── */
     details {
-      background: var(--surface);
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 10px;
       margin: 10px 0;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
     }
     details summary {
       padding: 14px 18px;
@@ -350,7 +355,7 @@
       margin: 12px 0;
     }
     .chart-card {
-      background: rgba(15,23,42,0.5);
+      background: var(--surface2);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 16px;
@@ -407,109 +412,53 @@
     <div class="goal-item">
       <div class="g-label">Payments Loss Rate</div>
       <div class="g-target">&lt; 9.0 bps</div>
-      <div class="g-actual" style="color:#facc15">Actual: 9.3 bps</div>
+      <div class="g-actual" style="color:#b45309">Actual: 9.3 bps</div>
       <span class="g-status gs-yellow"><span class="sdot sdot-yellow"></span>Yellow</span>
     </div>
     <div class="goal-item">
       <div class="g-label">Bill Pay Loss Rate</div>
       <div class="g-target">&lt; 8.9 bps</div>
-      <div class="g-actual" style="color:#4ade80">Actual: 5.0 bps</div>
+      <div class="g-actual" style="color:#0d8a16">Actual: 5.0 bps</div>
       <span class="g-status gs-green"><span class="sdot sdot-green"></span>Green</span>
     </div>
     <div class="goal-item">
       <div class="g-label">Payroll Loss Rate</div>
       <div class="g-target">&lt; 1.7 bps</div>
-      <div class="g-actual" style="color:#4ade80">Actual: 1.6 bps</div>
+      <div class="g-actual" style="color:#0d8a16">Actual: 1.6 bps</div>
       <span class="g-status gs-green"><span class="sdot sdot-green"></span>Green</span>
     </div>
     <div class="goal-item">
       <div class="g-label">Capital Fraud Rate</div>
       <div class="g-target">&lt; 24 bps</div>
-      <div class="g-actual" style="color:#f87171">Above ($7M surge)</div>
+      <div class="g-actual" style="color:#c41e1e">Above ($7M surge)</div>
       <span class="g-status gs-red"><span class="sdot sdot-red"></span>Red</span>
     </div>
     <div class="goal-item">
       <div class="g-label">Money Insult Rate</div>
       <div class="g-target">2.4%</div>
-      <div class="g-actual" style="color:#facc15">Actual: 2.6%</div>
+      <div class="g-actual" style="color:#b45309">Actual: 2.6%</div>
       <span class="g-status gs-yellow"><span class="sdot sdot-yellow"></span>Yellow</span>
     </div>
     <div class="goal-item">
       <div class="g-label">Risk Churn</div>
       <div class="g-target">80K</div>
-      <div class="g-actual" style="color:#f87171">Actual: 110K</div>
+      <div class="g-actual" style="color:#c41e1e">Actual: 110K</div>
       <span class="g-status gs-red"><span class="sdot sdot-red"></span>Red</span>
     </div>
     <div class="goal-item">
       <div class="g-label">Revenue Target</div>
       <div class="g-target">$5M</div>
-      <div class="g-actual" style="color:#4ade80">Delivered: $10M</div>
+      <div class="g-actual" style="color:#0d8a16">Delivered: $10M</div>
       <span class="g-status gs-green"><span class="sdot sdot-green"></span>2&times; Target</span>
     </div>
   </div>
 </div>
 
 <!-- ═══════════════════════════════════════════════════ -->
-<!-- 2. REVENUE & ENABLEMENT SCORECARD                  -->
-<!-- ═══════════════════════════════════════════════════ -->
-<div class="scorecard">
-  <h2>Revenue, AI &amp; Enablement Scorecard</h2>
-  <div class="sc-grid">
-    <div class="sc-card blue">
-      <div class="sc-label">Revenue Delivered</div>
-      <div class="sc-value" style="color:#3b82f6">$10M</div>
-      <div class="sc-delta d-blue">2&times; Annual Target</div>
-    </div>
-    <div class="sc-card green">
-      <div class="sc-label">AI Loss Savings</div>
-      <div class="sc-value" style="color:#22c55e">$8M</div>
-      <div class="sc-delta d-green">Annualized (QuickFund)</div>
-    </div>
-    <div class="sc-card purple">
-      <div class="sc-label">H2 Loss Reduction Pipeline</div>
-      <div class="sc-value" style="color:#a78bfa">$11M+</div>
-      <div class="sc-delta d-purple">From 5 New Initiatives</div>
-    </div>
-    <div class="sc-card green">
-      <div class="sc-label">Overall Insult Rate</div>
-      <div class="sc-value" style="color:#22c55e">2.1%</div>
-      <div class="sc-delta d-green">&#9660; 28% from 2.9%</div>
-    </div>
-    <div class="sc-card green">
-      <div class="sc-label">Mid-Market Insult</div>
-      <div class="sc-value" style="color:#22c55e">1.3%</div>
-      <div class="sc-delta d-green">&#9660; 61% from 3.3%</div>
-    </div>
-    <div class="sc-card green">
-      <div class="sc-label">Early Tenure Insult</div>
-      <div class="sc-value" style="color:#22c55e">13.5%</div>
-      <div class="sc-delta d-green">&#9660; 64% from 37.2%</div>
-    </div>
-    <div class="sc-card orange">
-      <div class="sc-label">ATO Losses (Monthly)</div>
-      <div class="sc-value" style="color:#22c55e">$0.9M</div>
-      <div class="sc-delta d-green">&#9660; 55% from $2.0M</div>
-    </div>
-    <div class="sc-card purple">
-      <div class="sc-label">Onb 2.0 Approval Lift</div>
-      <div class="sc-value" style="color:#a78bfa">+6%</div>
-      <div class="sc-delta d-purple">Absolute Lift in Rates</div>
-    </div>
-    <div class="sc-card purple">
-      <div class="sc-label">MM Limit Lift (AI BUW)</div>
-      <div class="sc-value" style="color:#a78bfa">300%</div>
-      <div class="sc-delta d-purple">+ 120% for SMB</div>
-    </div>
-  </div>
-</div>
-
-<hr class="divider">
-
-<!-- ═══════════════════════════════════════════════════ -->
-<!-- 3. EXECUTIVE NARRATIVE                             -->
+<!-- 2. EXECUTIVE NARRATIVE (after goals, before score) -->
 <!-- ═══════════════════════════════════════════════════ -->
 <div class="section-title">
-  <span class="icon" style="background:rgba(59,130,246,0.15)">&#9670;</span>
+  <span class="icon" style="background:#eef5fb">&#9670;</span>
   Executive Summary
 </div>
 
@@ -517,6 +466,52 @@
   <p>In FY '26, the Risk team operated in one of the most dynamic environments in recent memory &mdash; simultaneously absorbing loss pressure from large-scale ATO attacks and a <strong>$7M Capital fraud surge</strong>, enabling aggressive business growth into the <strong>mid-market segment</strong>, resolving systemic risk experience friction (<strong>33 root causes driving 12K monthly churns</strong>), and managing through severe operational scalability constraints that destabilized collections and case SLAs.</p>
   <p>Priorities shifted quarter to quarter &mdash; from front-loading insult rate reduction and revenue enablement in H1, to pivoting toward loss mitigation and ops stabilization in H2 &mdash; requiring the team to continuously re-sequence work against a fixed resource base. Despite this constant reprioritization, the outcomes tell the story: <strong>$10M in direct revenue</strong> (2&times; target), <strong>$8M in AI-driven loss savings</strong>, insult rates reduced <strong>28&ndash;64%</strong> across all targeted segments, and Green status on Bill Pay and Payroll losses.</p>
   <p>Four AI-driven capabilities shipped this year &mdash; <strong>AI QuickFund</strong> (50% early-tenure fraud reduction), <strong>AI ATO Defense</strong> (70% attack prevention), <strong>AI BUW Underwriting</strong> (300% mid-market limit lift), and <strong>AI Case Prioritization</strong> (40% case automation) &mdash; collectively serving as the force multiplier that enabled a lean team to absorb an outsized demand surface and still deliver at scale. The environment demanded adaptability over predictability, and the team delivered measurable results across every dimension it was asked to operate in.</p>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- 3. REVENUE & ENABLEMENT SCORECARD                  -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="scorecard">
+  <h2>Revenue, AI &amp; Enablement Scorecard</h2>
+  <div class="sc-grid">
+    <div class="sc-card blue">
+      <div class="sc-label">Revenue Delivered</div>
+      <div class="sc-value" style="color:#0077c5">$10M</div>
+      <div class="sc-delta d-blue">2&times; Annual Target</div>
+    </div>
+    <div class="sc-card green">
+      <div class="sc-label">Overall Insult Rate</div>
+      <div class="sc-value" style="color:#0d8a16">2.1%</div>
+      <div class="sc-delta d-green">&#9660; 28% from 2.9%</div>
+    </div>
+    <div class="sc-card green">
+      <div class="sc-label">Mid-Market Insult</div>
+      <div class="sc-value" style="color:#0d8a16">1.3%</div>
+      <div class="sc-delta d-green">&#9660; 61% from 3.3%</div>
+    </div>
+    <div class="sc-card green">
+      <div class="sc-label">Early Tenure Insult</div>
+      <div class="sc-value" style="color:#0d8a16">13.5%</div>
+      <div class="sc-delta d-green">&#9660; 64% from 37.2%</div>
+    </div>
+    <div class="sc-card orange">
+      <div class="sc-label">ATO Losses (Monthly)</div>
+      <div class="sc-value" style="color:#0d8a16">$0.9M</div>
+      <div class="sc-delta d-green">&#9660; 55% from $2.0M</div>
+    </div>
+    <div class="sc-card purple">
+      <div class="sc-label">Onb 2.0 Approval Lift</div>
+      <div class="sc-value" style="color:#6b21a8">+6%</div>
+      <div class="sc-delta d-purple">Absolute Lift in Rates</div>
+    </div>
+    <div class="sc-card purple">
+      <div class="sc-label">MM Limit Lift (AI BUW)</div>
+      <div class="sc-value" style="color:#6b21a8">300%</div>
+      <div class="sc-delta d-purple">+ 120% for SMB</div>
+    </div>
+  </div>
 </div>
 
 <!-- ═══════════════════════════════════════════════════ -->
@@ -721,8 +716,8 @@
 const C = { displayModeBar: false, responsive: true };
 const L = {
   paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)',
-  font:{color:'#94a3b8',size:11}, margin:{t:10,b:40,l:50,r:20},
-  xaxis:{gridcolor:'#334155',tickfont:{size:9}}, yaxis:{gridcolor:'#334155'}
+  font:{color:'#5c6370',size:11}, margin:{t:10,b:40,l:50,r:20},
+  xaxis:{gridcolor:'#e5e7eb',tickfont:{size:9}}, yaxis:{gridcolor:'#e5e7eb'}
 };
 const M = ['Feb 25','Mar 25','Apr 25','May 25','Jun 25','Jul 25','Aug 25','Sep 25','Oct 25','Nov 25','Dec 25','Jan 26','Feb 26','Mar 26','Apr 26'];
 const rendered = {};
@@ -737,16 +732,16 @@ function renderCharts(id) {
       type:'scatter',mode:'lines+markers',line:{color:'#3b82f6',width:3,shape:'spline'},marker:{size:5},
       fill:'tozeroy',fillcolor:'rgba(59,130,246,0.08)'
     }],{...L,height:240,yaxis:{...L.yaxis,title:'% Rate',range:[0,4]},
-      shapes:[{type:'line',x0:'Aug 25',x1:'Aug 25',y0:0,y1:4,line:{color:'#475569',width:1,dash:'dash'}}],
-      annotations:[{x:'Aug 25',y:3.8,text:'FY26 Start',showarrow:false,font:{size:9,color:'#64748b'}},{x:'Apr 26',y:2.1,text:'2.1%',showarrow:true,ax:20,ay:-25,font:{size:11,color:'#3b82f6'}}]
+      shapes:[{type:'line',x0:'Aug 25',x1:'Aug 25',y0:0,y1:4,line:{color:'#9ca3af',width:1,dash:'dash'}}],
+      annotations:[{x:'Aug 25',y:3.8,text:'FY26 Start',showarrow:false,font:{size:9,color:'#9ca3af'}},{x:'Apr 26',y:2.1,text:'2.1%',showarrow:true,ax:20,ay:-25,font:{size:11,color:'#0077c5'}}]
     },C);
     Plotly.newPlot('chart-insult-mm',[{
       x:M, y:[3.1,3.3,3.1,3.3,2.7,2.3,1.6,1.5,1.5,1.4,1.5,1.7,2.0,1.8,1.3],
       type:'scatter',mode:'lines+markers',line:{color:'#22c55e',width:3,shape:'spline'},marker:{size:5},
       fill:'tozeroy',fillcolor:'rgba(34,197,94,0.08)'
     }],{...L,height:240,yaxis:{...L.yaxis,title:'% Rate',range:[0,4]},
-      shapes:[{type:'line',x0:'Aug 25',x1:'Aug 25',y0:0,y1:4,line:{color:'#475569',width:1,dash:'dash'}}],
-      annotations:[{x:'Apr 26',y:1.3,text:'1.3% (▼61%)',showarrow:true,ax:20,ay:-25,font:{size:11,color:'#22c55e'}}]
+      shapes:[{type:'line',x0:'Aug 25',x1:'Aug 25',y0:0,y1:4,line:{color:'#9ca3af',width:1,dash:'dash'}}],
+      annotations:[{x:'Apr 26',y:1.3,text:'1.3% (▼61%)',showarrow:true,ax:20,ay:-25,font:{size:11,color:'#0d8a16'}}]
     },C);
     Plotly.newPlot('chart-insult-et',[{
       x:M, y:[32.1,32.6,33.1,33.2,33.8,34.8,33.2,35.7,37.2,26.2,20.0,18.9,21.5,25.7,13.5],
@@ -760,7 +755,7 @@ function renderCharts(id) {
       type:'bar',orientation:'h',
       marker:{color:['#64748b','#3b82f6','#22c55e','#f97316']},
       text:['28%','28%','61%','64%'],textposition:'outside',
-      textfont:{color:'#e2e8f0',size:13}
+      textfont:{color:'#1a1a2e',size:13}
     }],{...L,height:240,margin:{...L.margin,l:100},
       xaxis:{...L.xaxis,title:'% Reduction',range:[0,80]},yaxis:{...L.yaxis,automargin:true}
     },C);
@@ -771,7 +766,7 @@ function renderCharts(id) {
       x:['ECL Rate<br>(YTD)','Booked Loss<br>(YTD)','Expense Rate<br>(YTD)','Annual Plan','Forecast'],
       y:[9.1,9.9,10.1,8.9,10.2], type:'bar',
       marker:{color:['#3b82f6','#f97316','#ef4444','#22c55e','#64748b']},
-      text:['9.1','9.9','10.1','8.9','10.2'],textposition:'outside',textfont:{color:'#e2e8f0',size:13}
+      text:['9.1','9.9','10.1','8.9','10.2'],textposition:'outside',textfont:{color:'#1a1a2e',size:13}
     },{
       x:['ECL Rate<br>(YTD)','Booked Loss<br>(YTD)','Expense Rate<br>(YTD)','Annual Plan','Forecast'],
       y:[8.9,8.9,8.9,8.9,8.9], type:'scatter',mode:'lines',
@@ -784,7 +779,7 @@ function renderCharts(id) {
       x:[1.3,1.7,1.5,4.0,4.5,8.0,10.0], type:'bar',orientation:'h',
       marker:{color:['#64748b','#64748b','#64748b','#8b5cf6','#8b5cf6','#22c55e','#3b82f6']},
       text:['$1.3M','$1.7M','$1.5M','$4M','$4.5M','$8M','$10M'],textposition:'outside',
-      textfont:{color:'#e2e8f0',size:11}
+      textfont:{color:'#1a1a2e',size:11}
     }],{...L,height:280,margin:{...L.margin,l:110,r:50},
       xaxis:{...L.xaxis,title:'$ Millions'},yaxis:{...L.yaxis,automargin:true}
     },C);
@@ -796,15 +791,15 @@ function renderCharts(id) {
       y:[50,70,300,40], type:'bar',
       marker:{color:['#8b5cf6','#3b82f6','#22c55e','#f97316']},
       text:['50% fraud<br>reduction','70% ATO<br>prevention','300% MM<br>limit lift','40% case<br>automation'],
-      textposition:'outside',textfont:{color:'#cbd5e1',size:10}
+      textposition:'outside',textfont:{color:'#1a1a2e',size:10}
     }],{...L,height:300,yaxis:{...L.yaxis,title:'% Impact',range:[0,380]}},C);
     Plotly.newPlot('chart-alloc',[{
       labels:['New Initiatives &<br>Modernization','Experience &<br>Friction','ATO & Loss<br>Mitigation','Incident<br>Response'],
       values:[40,40,15,10], type:'pie',hole:0.5,
       marker:{colors:['#3b82f6','#22c55e','#f97316','#ef4444']},
-      textinfo:'label+percent',textfont:{size:10,color:'#e2e8f0'}
+      textinfo:'label+percent',textfont:{size:10,color:'#1a1a2e'}
     }],{...L,height:300,margin:{t:10,b:10,l:10,r:10},showlegend:false,
-      annotations:[{text:'H1<br>Effort',x:0.5,y:0.5,showarrow:false,font:{size:14,color:'#e2e8f0'}}]
+      annotations:[{text:'H1<br>Effort',x:0.5,y:0.5,showarrow:false,font:{size:14,color:'#1a1a2e'}}]
     },C);
   }
 
